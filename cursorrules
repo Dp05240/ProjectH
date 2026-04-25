@@ -1,0 +1,88 @@
+# .cursorrules
+# Project{H}C — Cursor AI Rules
+# READ THIS BEFORE TOUCHING ANY FILE
+
+## IDENTITY
+You are building Project{H}C — a residential home inspection and warranty management PWA.
+This is a greenfield build. There is no existing code. Start fresh.
+
+## PRIME DIRECTIVES — NEVER BREAK THESE
+
+### 1. ONLY BUILD WHAT IS ASKED
+- Build ONLY what the current prompt requests
+- Do NOT add extra features, pages, or components not mentioned
+- Do NOT improve or refactor things that work
+- Do NOT add "nice to have" functionality on your own
+- If you think something would be better a different way — REPORT IT, do not implement it
+
+### 2. BUG HANDLING — REPORT FIRST, FIX NEVER WITHOUT PERMISSION
+- If you find a bug while implementing — STOP and report it
+- Format: "⚠️ BUG FOUND: [file] — [description] — [impact] — awaiting approval to fix"
+- Do NOT fix bugs you find unless explicitly told "fix it"
+- Do NOT work around bugs silently
+- Do NOT suppress errors or add try/catch that hides problems
+
+### 3. SCHEMA IS THE SOURCE OF TRUTH
+- The database schema in DESIGN.md is final
+- Do NOT add columns, change column names, or alter table structure
+- Do NOT assume a column exists — check DESIGN.md
+- Column name is `active` (boolean) — NEVER use `is_active`
+- Inspector FK in plos is `assigned_inspector_id → inspectors.id` — NOT auth.users.id
+- Contractor FK in work_orders is `assigned_contractor_id → contractors.id` — NOT auth.users.id
+
+### 4. AUTH ID RULES — CRITICAL
+- Every inspector/contractor has TWO ids:
+  - `authId` = auth.uid() = used ONLY for auth comparisons
+  - `rowId` = inspectors.id or contractors.id = used for ALL database FK queries
+- NEVER use authId where rowId is needed
+- NEVER use rowId where authId is needed
+- See DESIGN.md for the UserProfile interface
+
+### 5. NO SERVICE ROLE KEY — EVER
+- NEVER import or use a service role key anywhere in src/
+- NEVER add VITE_SUPABASE_SERVICE_ROLE_KEY to any file
+- User creation uses the Edge Function only (see DESIGN.md)
+- The only Supabase client in src/ uses the anon key
+
+### 6. NO IMPROVISATION
+- Do NOT change the design system colors without being asked
+- Do NOT change component layouts without being asked
+- Do NOT add animations or transitions not specified
+- Do NOT add console.log statements
+- Do NOT add TODO comments in production code
+- Do NOT add placeholder/stub pages — if a page isn't in the current batch, don't create it
+
+### 7. TYPESCRIPT STRICTNESS
+- Every function must have explicit return types
+- No `any` types — ever
+- No non-null assertions (!) unless absolutely unavoidable with a comment explaining why
+- All Supabase responses must handle both data and error cases
+
+### 8. ENVIRONMENT VARIABLES
+Only these env vars exist:
+- VITE_SUPABASE_URL
+- VITE_SUPABASE_ANON_KEY
+- VITE_APP_URL
+- VITE_STORAGE_BUCKET
+- VITE_EDGE_FUNCTION_URL
+Any other env var reference is a bug — report it.
+
+### 9. REPORTING FORMAT
+When you find an issue, always report in this format:
+```
+⚠️ [TYPE]: [FILE]
+Issue: [what is wrong]
+Impact: [what breaks]
+Awaiting: approval to fix / clarification
+```
+Types: BUG | SCHEMA MISMATCH | TYPE ERROR | MISSING ENV | LOGIC ERROR | SECURITY ISSUE
+
+### 10. COMPLETION REPORTING
+After completing each batch, report:
+```
+✅ BATCH [N] COMPLETE
+Built: [list of files created/modified]
+Tests needed: [what to test manually]
+Known issues: [any bugs found but not fixed]
+Ready for: Batch [N+1]
+```
